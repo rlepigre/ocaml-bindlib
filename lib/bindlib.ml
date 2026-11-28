@@ -331,7 +331,7 @@ let box_array = Lift_array.lift_box
 
 (* Representation of binders ************************************************)
 
-type ('a,'b) binder = {
+type ('a,+'b) binder = {
   b_name   : string;       (* Preferred name for the bound variable. *)
   b_bind   : bool;         (* Indicates whether the variable occurs. *)
   b_rank   : int;          (* Number of remaining free variables.    *)
@@ -347,7 +347,7 @@ let binder_closed b = b.b_rank = 0
 let binder_rank b = b.b_rank
 let binder_compose b f = {b with b_value = (fun x -> f (b.b_value x))}
 
-type ('a,'b) mbinder = {
+type ('a,+'b) mbinder = {
   mb_names  : string array;   (* Preferred names for the bound variables.   *)
   mb_binds  : bool array;     (* Indicates whether the variables occur.     *)
   mb_rank   : int;            (* Number of remaining free variables.        *)
