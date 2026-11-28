@@ -25,13 +25,13 @@ type 'a mvar = 'a var array
 
 (** Type of a binder for a variable of type ['a] into an element of type ['b].
     In terms of higher order abstract syntax, it can be seen as ['a -> 'b]. *)
-type ('a,'b) binder
+type ('a,+'b) binder
 
 (** Type of a binder for an array of variables of type ['a] into an element of
     type ['b]. This representation is more efficient than a nesting of binders
     of type [('a,'b) binder], but substitution can only be performed the whole
     array of variables at once. *)
-type ('a,'b) mbinder
+type ('a,+'b) mbinder
 
 (** As an example, a type representing the terms of the pure λ-calculus can be
     defined as follows using types ['a var] and [('a,'b) binder].
